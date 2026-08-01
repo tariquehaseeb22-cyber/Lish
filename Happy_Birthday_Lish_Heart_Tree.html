@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>For Lish ❤️</title>
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:linear-gradient(135deg,#f8b6c9,#ffdbe8,#fff4f8);font-family:Georgia,serif}
+#bg span{position:absolute;color:#ff4f8b;font-size:18px;animation:float 10s linear infinite;opacity:.75}
+@keyframes float{from{transform:translateY(110vh)}to{transform:translateY(-10vh)}}
+#tree{position:absolute;left:50%;bottom:70px;transform:translateX(-50%);width:340px;height:380px}
+.heart{position:absolute;color:#ff4f8b;font-size:18px;opacity:0;animation:grow .8s forwards}
+@keyframes grow{to{opacity:1;transform:scale(1.15)}}
+#msg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;padding:30px;background:rgba(255,255,255,.22);backdrop-filter:blur(3px);opacity:0;transition:1.5s}
+#text{max-width:700px;color:#5a2240;font-size:20px;line-height:1.7;white-space:pre-wrap;text-align:center}
+</style>
+</head>
+<body>
+<div id="bg"></div>
+<div id="tree"></div>
+<div id="msg"><div id="text"></div></div>
+<script>
+const bg=document.getElementById('bg');
+for(let i=0;i<70;i++){
+ let s=document.createElement('span');
+ s.textContent='❤';
+ s.style.left=Math.random()*100+'vw';
+ s.style.animationDuration=(6+Math.random()*8)+'s';
+ s.style.animationDelay=(-Math.random()*8)+'s';
+ s.style.fontSize=(12+Math.random()*18)+'px';
+ bg.appendChild(s);
+}
+const tree=document.getElementById('tree');
+const pts=[];
+for(let t=0;t<Math.PI*2;t+=0.09){
+ let x=16*Math.pow(Math.sin(t),3);
+ let y=13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t);
+ pts.push([170+x*8,120-y*8]);
+}
+for(let y=170;y<340;y+=14){
+ pts.push([170+(Math.random()-0.5)*45,y]);
+}
+pts.forEach((p,i)=>{
+ setTimeout(()=>{
+  let h=document.createElement('div');
+  h.className='heart';
+  h.textContent='❤';
+  h.style.left=p[0]+'px';
+  h.style.top=p[1]+'px';
+  tree.appendChild(h);
+ },i*35);
+});
+const message=`Happy Birthday, Lish. ❤️
+
+Maybe you'll never know how much you mean to me, but I couldn't let your birthday pass without telling you this.
+
+You're not just someone I admire; you're someone who inspires me with your kindness, your smile, and the way you make everything around you feel a little brighter.
+
+I don't know what the future holds, and I'm not asking for anything today. I simply want you to know that you're incredibly special to me, and you'll always have a place in my heart.
+
+I pray that Allah fills your life with joy, protects you from every sadness, and grants you every dream your heart carries.
+
+Happy Birthday, Lish. ❤️`;
+setTimeout(()=>{
+ document.getElementById('msg').style.opacity=1;
+ let i=0;
+ const el=document.getElementById('text');
+ const iv=setInterval(()=>{
+   el.textContent=message.slice(0,++i);
+   if(i>=message.length) clearInterval(iv);
+ },28);
+},7000);
+</script>
+</body>
+</html>
